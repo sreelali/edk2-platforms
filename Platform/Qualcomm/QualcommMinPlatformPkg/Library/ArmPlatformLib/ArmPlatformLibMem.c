@@ -596,10 +596,10 @@ PrintPlatformInformation (
   VOID
   )
 {
-  EFI_STATUS                     Status;
-  PlatformInfoPlatformInfoType   PlatformInfo;
-  UINT32                         Value;
-  UINT32                         Key;
+  EFI_STATUS                        Status;
+  PLATFORM_INFO_PLATFORM_INFO_TYPE  PlatformInfo;
+  UINT32                            Value;
+  UINT32                            Key;
 
   Status = PlatformInfoInit ();
   if (EFI_ERROR (Status)) {
@@ -629,8 +629,8 @@ PrintPlatformInformation (
     DEBUG ((DEBUG_WARN, "PlatformInfo:       <unavailable> (%r)\n", Status));
   }
 
-  for (Key = 0; Key < PLATFORM_INFO_NUM_KEYS; Key++) {
-    Status = PlatformInfoGetKeyValue ((PlatformInfoKeyType)Key, &Value);
+  for (Key = 0; Key < PlatformInfoNumKeys; Key++) {
+    Status = PlatformInfoGetKeyValue ((PLATFORM_INFO_KEY_TYPE)Key, &Value);
     if (!EFI_ERROR (Status)) {
       DEBUG ((DEBUG_INFO, "Key %u Value:        0x%08x\n", Key, Value));
     } else {
