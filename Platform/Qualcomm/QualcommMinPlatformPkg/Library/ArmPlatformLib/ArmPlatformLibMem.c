@@ -502,17 +502,17 @@ PrintChipInformation (
   VOID
   )
 {
-  EFI_STATUS        Status;
-  CHAR8             ChipIdStr[CHIPINFO_MAX_ID_LENGTH];
-  ChipInfoSkuType   Sku;
-  UINT32            NumClusters;
-  UINT32            BootCluster;
-  UINT32            BootCore;
-  UINT32            Cluster;
-  UINT32            Cores;
-  UINT32            Mask;
-  UINT32            Part;
-  BOOLEAN           Disabled;
+  EFI_STATUS          Status;
+  CHAR8               ChipIdStr[CHIP_INFO_MAX_ID_LENGTH];
+  CHIP_INFO_SKU_TYPE  Sku;
+  UINT32              NumClusters;
+  UINT32              BootCluster;
+  UINT32              BootCore;
+  UINT32              Cluster;
+  UINT32              Cores;
+  UINT32              Mask;
+  UINT32              Part;
+  BOOLEAN             Disabled;
 
   Status = ChipInfoInit ();
   if (EFI_ERROR (Status)) {
@@ -561,7 +561,7 @@ PrintChipInformation (
     DEBUG ((DEBUG_WARN, "BootCluster/BootCore:   <unavailable> (%r)\n", Status));
   }
 
-  for (Cluster = 0; Cluster < CHIPINFO_MAX_CPU_CLUSTERS; Cluster++) {
+  for (Cluster = 0; Cluster < CHIP_INFO_MAX_CPU_CLUSTERS; Cluster++) {
     Status = ChipInfoGetDisabledCpus (Cluster, &Mask);
     if (!EFI_ERROR (Status)) {
       DEBUG ((DEBUG_INFO, "Cluster %u DisabledCPUs: 0x%08x\n", Cluster, Mask));
@@ -573,13 +573,13 @@ PrintChipInformation (
     }
   }
 
-  for (Part = 0; Part < CHIPINFO_NUM_PARTS; Part++) {
-    Status = ChipInfoGetDisabledFeatures ((ChipInfoPartType)Part, 0, &Mask);
+  for (Part = 0; Part < ChipInfoNumParts; Part++) {
+    Status = ChipInfoGetDisabledFeatures ((CHIP_INFO_PART_TYPE)Part, 0, &Mask);
     if (!EFI_ERROR (Status)) {
       DEBUG ((DEBUG_INFO, "Part %u DisabledFeatures: 0x%08x\n", Part, Mask));
     }
 
-    Status = ChipInfoIsPartDisabled ((ChipInfoPartType)Part, 0, &Disabled);
+    Status = ChipInfoIsPartDisabled ((CHIP_INFO_PART_TYPE)Part, 0, &Disabled);
     if (!EFI_ERROR (Status)) {
       DEBUG ((DEBUG_INFO, "Part %u Disabled:        %a\n", Part, Disabled ? "TRUE" : "FALSE"));
     }
